@@ -1,0 +1,304 @@
+/* Custom scrollbar for a more modern look */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #111827; /* bg-gray-900 */
+}
+::-webkit-scrollbar-thumb {
+    background: #374151; /* bg-gray-700 */
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #4b5563; /* bg-gray-600 */
+}
+
+/* Set the base font and smooth scrolling behavior */
+html {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+body {
+    background-color: #000010; /* Fallback color */
+    background-image: linear-gradient(to bottom, #02041b, #000010 50%);
+    color: #f9fafb; /* text-gray-50 */
+    overflow: hidden; /* Hide the body's scrollbar to enable main container scrolling */
+    cursor: none; /* Hide the default cursor */
+    height: 100%;
+    margin: 0;
+}
+
+main {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+}
+
+#star-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    animation: twinkle 5s infinite ease-in-out;
+}
+
+.shooting-star {
+    position: absolute;
+    top: -50px;
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.7), transparent);
+    animation: shooting 7s linear infinite;
+}
+
+@keyframes shooting {
+    from {
+        transform: translateY(0) rotate(225deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(120vh) rotate(225deg);
+        opacity: 0;
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.5; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+/* Custom cursor follower */
+.cursor-dot, .cursor-outline {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #38bdf8; /* sky-400 */
+}
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #38bdf8; /* sky-400 */
+    transition: all 0.1s ease-out;
+}
+body:hover .cursor-dot, body:hover .cursor-outline {
+    opacity: 1;
+}
+.cursor-interact {
+    transform: translate(-50%, -50%) scale(1.5);
+    border: 2px solid #7dd3fc; /* sky-300 */
+}
+
+/* Animation for elements fading in on scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Smoother transition for hero image */
+.hero-image {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 1.5s ease-out, transform 1.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.hero-image.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Text Rotator Animation */
+.text-rotator-container {
+    height: calc(1.2em); /* Adjusted for better line-height matching */
+    overflow: hidden;
+}
+
+.text-rotator-inner {
+    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.text-rotator-item {
+    display: block;
+    height: calc(1.2em); /* Match container height */
+    line-height: calc(1.2em); /* Vertically center */
+    color: #38bdf8; /* sky-400 */
+}
+
+/* Toolbelt slider animation */
+.tool-slider {
+    animation: 30s slide infinite linear;
+}
+
+.tool-slider-container:hover .tool-slider {
+    animation-play-state: paused;
+}
+
+@keyframes slide {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* Section styling */
+.full-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    scroll-snap-align: start;
+}
+
+.section-header {
+    font-size: 3rem; /* text-5xl */
+    font-weight: 900;
+    margin-bottom: 4rem;
+    text-align: center;
+}
+.section-header span {
+    color: #38bdf8; /* sky-400 */
+}
+
+@media (max-width: 768px) {
+    .section-header {
+        font-size: 2.25rem; /* text-4xl */
+    }
+}
+
+/* Custom nav styling */
+nav a {
+    position: relative;
+    transition: color 0.3s;
+}
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #38bdf8;
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+nav a:hover {
+    color: #e5e7eb; /* gray-200 */
+}
+nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* Skill card hover effect */
+.skill-card {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+.skill-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.1);
+}
+
+/* Certification card styling */
+.certification-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.certification-image {
+    transition: transform 0.3s ease;
+}
+
+.certification-card:hover .certification-image {
+    transform: scale(1.05);
+}
+
+/* Modal styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    pointer-events: none;
+}
+.modal-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+.modal-content {
+    background: #1f2937; /* bg-gray-800 */
+    padding: 1rem;
+    border-radius: 8px;
+    position: relative;
+    max-width: 85vw;
+    max-height: 85vh;
+    transform: scale(0.95) translateY(10px);
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    opacity: 0;
+}
+.modal-overlay.visible .modal-content {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+.modal-close {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: #38bdf8; /* sky-400 */
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    line-height: 30px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.modal-image {
+    width: 100%;
+    height: auto;
+    max-height: calc(85vh - 4rem); /* Adjust for padding */
+    object-fit: contain;
+    border-radius: 4px;
+}
